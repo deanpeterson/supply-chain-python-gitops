@@ -1,0 +1,16 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: supply-chain-python
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac
+spec:
+  application: supply-chain-python
+  componentName: supply-chain-python
+  containerImage: "quay-quay-quay-test.apps.salamander.aimlworkbench.com/deanpeterson/supply-chain-python"
+  source:
+    git:
+      revision: main
+      url: https://github.com/deanpeterson/supply-chain-python
+      dockerfileUrl: docker/Dockerfile
+      context: ./

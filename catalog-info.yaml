@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: supply-chain-python-gitops
+  description: This is GitOps manifest for supply-chain-python   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:    
+    argocd/app-selector: tssc/gitops=supply-chain-python
+    backstage.io/kubernetes-id: supply-chain-python 
+    backstage.io/techdocs-ref: dir:. 
+    janus-idp.io/tekton: supply-chain-python
+spec:
+  type: gitops
+  owner: user:default/deanpeterson 
+  lifecycle: experimental
+  dependsOn:
+    - component:supply-chain-python
